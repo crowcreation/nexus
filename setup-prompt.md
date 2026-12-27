@@ -155,7 +155,7 @@ KB/_Admin/kb-style.md - how knowledge gets written here. Content, verbatim:
 Commands: three already exist in .claude/commands/ (done.md, status.md,
   idea.md). Leave them as-is - do NOT recreate them.
 
-CONVENTIONS - keep these EXACT (they let my Nexus connect to my brother's
+CONVENTIONS - keep these EXACT (they let one Nexus connect to another
   later): lowercase-kebab-case filenames; 4-field frontmatter on every
   project-overview.md; the failure-log entry shape above (date | what
   happened | root cause); any future agent gets a contract block (inputs /

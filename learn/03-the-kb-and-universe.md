@@ -8,8 +8,6 @@ Two things hold your operating memory: a knowledge base that grows through use, 
 
 It is a map, not a duplicate. Early on, when your knowledge base is nearly empty, the map is close to the whole of what your AI knows about you. Later, once the knowledge base is full, the map becomes a thin index that points into it rather than repeating it.
 
-![A memory view showing the layers of operating memory: the universe map, the knowledge base, and the daily and failure records](./images/memory-view.png)
-
 ## Why it has to stay living
 
 A map that is filled in once and never touched again solves the wrong problem. It looks tidy and goes stale quietly, which is the exact failure this whole system exists to prevent.
