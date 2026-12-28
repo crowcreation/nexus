@@ -22,8 +22,6 @@ jobs:
     defaults:
       run:
         shell: bash
-    env:
-      CLAUDE_CONFIG_DIR: ${{ runner.temp }}/claude-config
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,6 +34,7 @@ jobs:
         run: python scripts/test_hooks.py
       - name: Install the Claude Code CLI
         run: |
+          echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-config" >> "$GITHUB_ENV"
           npm install -g @anthropic-ai/claude-code
           claude --version
       - name: Validate the plugin
