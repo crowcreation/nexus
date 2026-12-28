@@ -13,8 +13,8 @@ the version and adds an entry below.
 Makes what the plugin promises true. An outside read of the repo found that the
 branch warning never reached anyone, that the hooks could not start on Windows,
 and that `/nexus-init` seeded a `CLAUDE.md` that opened with paste instructions.
-The plugin section is marked experimental until a live session has been run on
-Windows and macOS.
+The plugin section is marked experimental until a live session has been run
+with this version.
 
 ### Fixed
 
@@ -22,7 +22,11 @@ Windows and macOS.
   never reads. `hooks/branch_verify.py` now prints JSON on stdout, so the
   warning reaches Claude (`additionalContext`) and the operator
   (`systemMessage`). It still never blocks a commit. It also fires when the
-  commit goes through the PowerShell tool.
+  commit goes through the PowerShell tool. It matches `git commit` run as a
+  command (including `git -C <dir> commit`), not the words inside another
+  command, and passes only the first line of the expected-branch file, trimmed
+  and capped, to the model. A branch switched in the same command line as the
+  commit is not caught.
 - **Hook timeouts** were written as 10000 and 5000, which Claude Code reads as
   seconds. They are now 10.
 - **Hook launcher**: `hooks/hooks.json` called `python3`, which Windows does

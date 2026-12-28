@@ -37,7 +37,7 @@ The full treatment is in [The Disciplines](./learn/04-the-disciplines.md).
 
 ## Going further: the plugin
 
-> **Experimental.** The current version installs and loads on Linux, and its hooks pass automated tests on Linux, macOS and Windows. It has not yet been run in a live session on Windows or macOS. If you do that, [say how it went](https://github.com/crowcreation/nexus/discussions).
+> **Experimental.** What has been tested for the current version: an automated install, and an automated test of the hook scripts, on Linux, macOS and Windows test machines. It has not been run in a live session on any of them. If you run it, [say how it went](https://github.com/crowcreation/nexus/discussions).
 
 The plugin is the automation layer: six commands and three hooks. The discipline above does not depend on it. On a brand-new Nexus it is the quickest way to get the commands, which is why [Getting Started](./GETTING-STARTED.md) uses it. In an existing project, start with CLAUDE-lite and add the plugin when you want the hooks. Everything is local, nothing phones home.
 
@@ -61,7 +61,7 @@ This ensures a `CLAUDE.md` of operating rules, the root `failure-log.md`, the `K
 - **The session ritual** (`/done`, `/status`, `/idea`) - the commands the course describes, with no files to copy.
 - **Session pre-flight** - verifies your branch, checks what changed, flags stale assumptions. Runs automatically.
 - **Failure log** (`/failure`) - appends to the same root `failure-log.md` that `/done` writes, so the three-occurrence rule sees every entry. Format-tolerant: matches the log shape you already use, categories optional.
-- **Branch check** (opt-in) - once you record the branch you expect, a commit made on any other branch is flagged to you and to Claude straight after it lands, so it can be moved before it is pushed. It does not block the commit. Off until you turn it on in `/nexus-init`.
+- **Branch check** (opt-in) - once you record the branch you expect, a commit made on any other branch is flagged to you and to Claude straight after it lands, so it can be moved before it is pushed. It does not block the commit. Off until you turn it on in `/nexus-init`. One limit: the branch is read before the command runs, so a branch switched in the same command line as the commit (`git checkout other && git commit ...`) is not caught.
 - **Foundations bootstrap** (`/nexus-init`) - one idempotent command to scaffold your operating rules (`CLAUDE.md`) and the KB-root structure.
 - **Field reports** (`/field-report`) - formats log entries for [Discussions](https://github.com/crowcreation/nexus/discussions) with redaction prompts. Nothing sent automatically.
 

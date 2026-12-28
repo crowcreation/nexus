@@ -2,7 +2,7 @@
 
 A greenfield setup, from an empty terminal to a running Nexus, in about ten minutes. This is the terminal path, which is the reliable one today. Prefer the desktop app? See [Using Nexus in Cowork](./docs/cowork-setup.md).
 
-The steps are written for **macOS, Windows, and Linux**. What has been checked for the current plugin version: it installs on Linux, and its hook scripts pass automated tests on Linux, macOS and Windows. **Windows is untested in a live session** with the current hooks, and so is macOS. If you try either, please [say how it went](https://github.com/crowcreation/nexus/discussions). "Open a terminal" means Terminal on macOS or Linux, or PowerShell (or Windows Terminal) on Windows.
+The steps are written for **macOS, Windows, and Linux**. What has been checked for the current plugin version: an automated install, and an automated test of the hook scripts, on Linux, macOS and Windows test machines. No live session has been run with it on any platform, so **Windows is untested in a live session**, and so are macOS and Linux. If you try it, please [say how it went](https://github.com/crowcreation/nexus/discussions). "Open a terminal" means Terminal on macOS or Linux, or PowerShell (or Windows Terminal) on Windows.
 
 > Just want the discipline in an *existing* project, with no install and no new structure? Paste [CLAUDE-lite](./templates/CLAUDE-lite.md) instead. This guide is the full greenfield build.
 

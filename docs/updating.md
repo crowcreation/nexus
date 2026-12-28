@@ -6,8 +6,9 @@ behind its source. This is how you pull the latest version. Nothing here phones
 home — updating is always something you do, never something that happens to you.
 
 > First install is a different thing and lives elsewhere. The terminal install is
-> in the [README](../README.md#going-further-the-plugin); the desktop, no-terminal
-> install is in [Using Nexus in Cowork](./cowork-setup.md). This page is only
+> in the [README](../README.md#going-further-the-plugin). There is no confirmed
+> install route for the desktop app without a terminal; what is known is in
+> [Using Nexus in Cowork](./cowork-setup.md). This page is only
 > about moving an already-installed plugin to a newer version.
 
 ## Am I behind?
@@ -37,12 +38,15 @@ both. Updating the marketplace alone does not move an installed plugin.
 The desktop app has no `/plugin` command — it is CLI-only and does nothing in the
 Chat, Cowork, or Code tabs. Plugins are managed through the **Customize panel**.
 
+**These desktop steps are untested.** Nobody has walked them end to end with this
+plugin; they are the route to try, not a confirmed one.
+
 - Open the Customize panel and find the Nexus plugin under its plugins or
   marketplace section.
 - If an update control is offered, use it.
 - **If the plugin looks greyed out or stale, or an update control is missing,
   remove the plugin and re-add it.** A clean remove-and-re-add picks up the latest
-  version. This is the reliable desktop refresh today.
+  version. This is the refresh to try first on the desktop.
 
 Remember the desktop commands are namespaced: `nexus:done`, `nexus:status`,
 `nexus:idea`, `nexus:failure`. After an update, type `/` and confirm they still

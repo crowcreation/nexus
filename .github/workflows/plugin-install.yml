@@ -12,6 +12,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   install:
     strategy:
@@ -35,7 +38,9 @@ jobs:
       - name: Install the Claude Code CLI
         run: |
           echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-config" >> "$GITHUB_ENV"
-          npm install -g @anthropic-ai/claude-code
+          # Pinned so a new CLI release cannot turn this check red on its own.
+          # Raise it by hand from time to time.
+          npm install -g @anthropic-ai/claude-code@2.1.358
           claude --version
       - name: Validate the plugin
         run: claude plugin validate .

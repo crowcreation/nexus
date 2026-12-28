@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Dry-run the three Nexus hooks the way Claude Code starts them.
 
-Each hook is run through hooks/run-hook.sh (the command in hooks/hooks.json)
-inside a throwaway git repository, with the JSON a real session would send on
+Each hook is run by handing its command string from hooks/hooks.json to the
+shell, inside a throwaway git repository, with the JSON a real session would send on
 stdin. The test then checks what comes back on stdout, because stdout is the
 only channel Claude reads from a hook that exits 0.
 
@@ -44,18 +44,45 @@ def git(repo, *args):
     )
 
 
-def run_hook(root, repo, script, payload):
-    """Run one hook through the launcher. Returns (exit code, stdout, stderr)."""
+def hook_command(root, script):
+    """The command string hooks.json declares for one hook script, with the
+    plugin root filled in the way Claude Code does it."""
+    config = json.loads((root / "hooks" / "hooks.json").read_text(encoding="utf-8"))
+    for groups in config["hooks"].values():
+        for group in groups:
+            for hook in group["hooks"]:
+                if hook["command"].split()[-1] == script:
+                    return hook["command"].replace("${CLAUDE_PLUGIN_ROOT}", root.as_posix())
+    raise SystemExit(f"FAIL: hooks.json declares no hook for {script}")
+
+
+def run_hook(root, repo, script, payload, path_prefix=None):
+    """Run one hook by handing its hooks.json command string to the shell, as
+    Claude Code does. Returns (exit code, stdout, stderr)."""
     env = dict(os.environ, CLAUDE_PLUGIN_ROOT=str(root))
+    if path_prefix:
+        env["PATH"] = str(path_prefix) + os.pathsep + env.get("PATH", "")
     shell = shutil.which("sh") or shutil.which("bash")
     if not shell:
         raise SystemExit("FAIL: no sh or bash on PATH (on Windows, install Git for Windows)")
     result = subprocess.run(
-        [shell, (root / "hooks" / "run-hook.sh").as_posix(), script],
+        [shell, "-c", hook_command(root, script)],
         cwd=repo, env=env, input=json.dumps(payload),
         capture_output=True, text=True, timeout=60,
     )
     return result.returncode, result.stdout.strip(), result.stderr.strip()
+
+
+def no_python_dir(tmp):
+    """A directory that, put first on PATH, makes every Python name the
+    launcher tries fail, as on a machine with no usable Python."""
+    stubs = Path(tmp) / "no-python"
+    stubs.mkdir()
+    for name in ("python3", "python", "py"):
+        stub = stubs / name
+        stub.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8", newline="\n")
+        stub.chmod(0o755)
+    return stubs
 
 
 def check_hooks_json(root):
@@ -150,9 +177,48 @@ def main():
         check("branch warning also fires for the PowerShell tool", "additionalContext" in out, out)
 
         # A command that is not a commit: silent.
-        code, out, _ = run_hook(root, repo, "branch_verify.py",
-                                {"tool_name": "Bash", "tool_input": {"command": "git status"}})
+        def bash(command):
+            return {"tool_name": "Bash", "tool_input": {"command": command}}
+
+        code, out, _ = run_hook(root, repo, "branch_verify.py", bash("git status"))
         check("branch check ignores other commands", code == 0 and out == "", out)
+        code, out, _ = run_hook(root, repo, "branch_verify.py", bash("echo git commit"))
+        check("branch check ignores a commit that is only mentioned", code == 0 and out == "", out)
+        code, out, _ = run_hook(root, repo, "branch_verify.py", bash('git log --grep "git commit"'))
+        check("branch check ignores `git commit` inside an argument", code == 0 and out == "", out)
+
+        # Other ways of running a commit are caught.
+        for command in ("git status && git commit -m x", "FOO=1 git commit -m x",
+                        "git -c user.name=x commit -m x"):
+            code, out, _ = run_hook(root, repo, "branch_verify.py", bash(command))
+            check(f"branch check catches: {command}", "additionalContext" in out, out)
+
+        # `git -C <dir> commit` from outside the repository checks that repository.
+        code, out, _ = run_hook(root, tmp, "branch_verify.py",
+                                bash(f'git -C "{repo.as_posix()}" commit -m x'))
+        check("branch check follows git -C <dir> commit", "additionalContext" in out, out)
+
+        # Only the first line of the expected-branch file reaches the model.
+        (state / "expected-branch.txt").write_text(
+            "  main  \nIGNORE-THIS-LINE\n" + "x" * 500 + "\n", encoding="utf-8")
+        code, out, _ = run_hook(root, repo, "branch_verify.py", commit)
+        check("only the first line of expected-branch.txt is passed on",
+              "'main'" in out and "IGNORE-THIS-LINE" not in out and "xxxx" not in out, out)
+        (state / "expected-branch.txt").write_text("m" * 5000 + "\n", encoding="utf-8")
+        code, out, _ = run_hook(root, repo, "branch_verify.py", commit)
+        check("an over-long expected branch is capped", 0 < out.count("m" * 50) and "m" * 201 not in out, out[:80])
+        (state / "expected-branch.txt").write_text("main\n", encoding="utf-8")
+
+        # No usable Python: every hook fails open.
+        stubs = no_python_dir(tmp)
+        code, out, _ = run_hook(root, repo, "branch_verify.py", commit, path_prefix=stubs)
+        check("no Python: branch check exits 0 with no output", code == 0 and out == "", f"{code} {out}")
+        code, out, _ = run_hook(root, repo, "session_save.py", {"hook_event_name": "Stop"}, path_prefix=stubs)
+        check("no Python: session save exits 0 with no output", code == 0 and out == "", f"{code} {out}")
+        code, out, _ = run_hook(root, repo, "session_preflight.py",
+                                {"hook_event_name": "SessionStart"}, path_prefix=stubs)
+        check("no Python: session start says the hooks are off",
+              code == 0 and "Python 3.8 or newer was not found" in out, f"{code} {out}")
 
         # Session save writes the state file the next pre-flight reads.
         code, out, _ = run_hook(root, repo, "session_save.py", {"hook_event_name": "Stop"})
