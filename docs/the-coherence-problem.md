@@ -7,7 +7,7 @@
 A field guide to coordination failure in persistent AI systems
 
 > For the quick start, see the [main README](../README.md).
-> For the plugin install, see [Install](../README.md#install).
+> For the plugin install, see [the plugin section](../README.md#going-further-the-plugin).
 
 ---
 

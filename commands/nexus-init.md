@@ -20,7 +20,7 @@ Report any missing dependencies before proceeding. The first three are required;
 
 For each item below, check whether it already exists. If it does, leave it as-is and report "ensured (already present)". Only create what's missing. Never overwrite an existing file.
 
-1. **Root `failure-log.md`** — if absent, create it from the plugin's `templates/failure-log.md`. This is the append-only failure record. `/done` and `/failure` both write here.
+1. **Root `failure-log.md`** — if absent, create it as a copy of the plugin's template at `${CLAUDE_PLUGIN_ROOT}/templates/failure-log.md`. This is the append-only failure record. `/done` and `/failure` both write here.
 
 2. **`KB/` PARA skeleton** — ensure these folders exist, each with a one-line `README.md` explaining what lives there (only write the README if the folder or README is missing):
    - `KB/Projects/` — time-bounded initiatives with a start and an end.
@@ -61,7 +61,7 @@ For each item below, check whether it already exists. If it does, leave it as-is
 
    with a comment noting these are filled when wiring real tools, not on day one.
 
-5. **`CLAUDE.md`** — if absent, create it from the plugin's `templates/CLAUDE-lite.md`. This holds your operating rules: the five disciplines and the session ritual. (The setup-prompt writes a fuller `CLAUDE.md`; this is the lean starter so the quick path is not rule-less.)
+5. **`CLAUDE.md`** — if absent, create it as a copy of `${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE-starter.md`, word for word, changing only `YYYY-MM-DD` in its header to today's date. That file is the rules block alone: session pre-flight, live-state check, failure log, three-occurrence rule and session close. Do not use `templates/CLAUDE-lite.md` here; it is the page a person reads and pastes from, and it opens with instructions that do not belong in a `CLAUDE.md`. If the starter file cannot be read at that path, say so and stop; never write the rules from memory. (The setup-prompt writes a fuller `CLAUDE.md`; this is the lean starter so the quick path is not rule-less.)
 
 6. **Summary** — print what was created versus what was already present:
 
@@ -77,4 +77,4 @@ For each item below, check whether it already exists. If it does, leave it as-is
    Pre-flight runs automatically at session start and reads .claude/session-state/.
    ```
 
-7. **Branch verification (optional — recommend Skip for a fresh setup).** Explain it in one plain line: branch verification warns you if you ever commit on a different branch than the one you expect. It earns its keep once you work across several branches or run parallel sessions; on a fresh, single-branch setup there is nothing to drift from yet, so the simplest choice is to **skip it for now and add it later**. Recommend Skip. Only if the operator wants it on, write their current branch to `.claude/session-state/expected-branch.txt` (creating the directory if needed). Do not present a long menu; a fresh operator should not have to reason about master vs main on day one.
+7. **Branch verification (optional — recommend Skip for a fresh setup).** Explain it in one plain line: once you record the branch you expect, a commit made on any other branch is flagged to you and to Claude straight after it lands, so it can be moved before it is pushed. It never blocks a commit. It earns its keep once you work across several branches or run parallel sessions; on a fresh, single-branch setup there is nothing to drift from yet, so the simplest choice is to **skip it for now and add it later**. Recommend Skip. Only if the operator wants it on, write their current branch to `.claude/session-state/expected-branch.txt` (creating the directory if needed). Do not present a long menu; a fresh operator should not have to reason about master vs main on day one.

@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""PreToolUse hook — soft-warn on branch mismatch before git commit.
+"""PreToolUse hook: flag a commit made on an unexpected branch.
 
-Checks whether the current git branch matches the expected branch
-(from .claude/session-state/expected-branch.txt). If they differ,
-emits a stderr warning. Does NOT block — exit 0 always.
+Compares the current git branch with the expected branch recorded in
+.claude/session-state/expected-branch.txt. If they differ, it prints one JSON
+object on stdout:
 
-The expected-branch file is opt-in. If it doesn't exist, the hook
-does nothing. Users set it via /nexus-init or manually.
+- hookSpecificOutput.additionalContext, which Claude reads next to the result
+  of the commit command, so it can tell the operator and offer to move the
+  commit before anything is pushed;
+- systemMessage, which the operator sees in the session.
+
+A warning on stderr with exit 0 is never shown to Claude, which is why this
+hook writes JSON to stdout. It does not block the commit: exit 0 always, and
+no permission decision.
+
+The expected-branch file is opt-in. If it does not exist, the hook does
+nothing. Set it with /nexus-init or by writing the branch name to the file.
 """
 
 import json
@@ -42,7 +51,7 @@ def main():
         tool_name = data.get("tool_name", "")
         tool_input = data.get("tool_input", {})
 
-        if tool_name != "Bash":
+        if tool_name not in ("Bash", "PowerShell"):
             return
 
         command = tool_input.get("command", "")
@@ -64,12 +73,24 @@ def main():
             return
 
         if current.lower() != expected.lower():
-            print(
-                f"[nexus] Branch mismatch: expected '{expected}', "
-                f"currently on '{current}'. If intentional, update: "
-                f"echo '{current}' > .claude/session-state/expected-branch.txt",
-                file=sys.stderr,
+            warning = (
+                f"[nexus] Branch check: this commit is on '{current}', but "
+                f"the expected branch is '{expected}'. Tell the operator now, "
+                "before any push. If the commit belongs on the expected "
+                "branch, offer to move it. If the change of branch was "
+                f"intended, write '{current}' to "
+                ".claude/session-state/expected-branch.txt."
             )
+            print(json.dumps({
+                "systemMessage": (
+                    f"[nexus] Branch check: commit on '{current}', "
+                    f"expected '{expected}'."
+                ),
+                "hookSpecificOutput": {
+                    "hookEventName": "PreToolUse",
+                    "additionalContext": warning,
+                },
+            }))
     except Exception:
         pass
 

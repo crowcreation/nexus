@@ -9,6 +9,7 @@ same shapes; these are here as reference and for copying by hand.
 | `project-overview.md` | A project's `project-overview.md`. Overview / Current state / Next. |
 | `universe.md` | The living map of your world, seeded at setup and kept alive. |
 | `CLAUDE-lite.md` | Five rules and a failure log to paste into any project. No dependencies. |
+| `CLAUDE-starter.md` | The rules block from CLAUDE-lite on its own. `/nexus-init` copies it in as your first `CLAUDE.md`. |
 | `failure-log.md` | The failure-log starter. The one primitive worth keeping if you keep nothing else. |
 | `CLAUDE.md.template` | A fuller CLAUDE.md starter. |
 

@@ -314,6 +314,60 @@ def check_session_state_dir(result):
             result.ok()
 
 
+def check_versions(result):
+    """Both manifests and the newest changelog entry must state one version."""
+    found = {}
+    try:
+        plugin = json.loads(read_text(".claude-plugin/plugin.json") or "{}")
+        market = json.loads(read_text(".claude-plugin/marketplace.json") or "{}")
+    except json.JSONDecodeError as exc:
+        result.error(f"A plugin manifest is not valid JSON: {exc}")
+        return
+    found[".claude-plugin/plugin.json"] = plugin.get("version")
+    entries = [p for p in market.get("plugins", []) if p.get("name") == plugin.get("name")]
+    found[".claude-plugin/marketplace.json"] = entries[0].get("version") if entries else None
+    m = re.search(r"(?m)^## \[([^\]]+)\]", read_text("CHANGELOG.md") or "")
+    found["CHANGELOG.md (newest entry)"] = m.group(1) if m else None
+    if None in found.values() or len(set(found.values())) != 1:
+        result.error(
+            "Version mismatch (every command, hook, or structure change bumps "
+            "all three):\n"
+            + "\n".join(f"  {k}: {v}" for k, v in found.items())
+        )
+    else:
+        result.ok()
+
+
+def check_starter_block(result):
+    """templates/CLAUDE-starter.md is the reference block of CLAUDE-lite, alone.
+
+    /nexus-init copies the starter in as a new repo's CLAUDE.md. It is a second
+    copy of the block, so it must stay word for word the same.
+    """
+    lite = read_text("templates/CLAUDE-lite.md") or ""
+    starter = read_text("templates/CLAUDE-starter.md")
+    m = re.search(r"## Reference block\n.*?```markdown\n(.*?)\n```", lite, re.S)
+    if starter is None:
+        result.error("templates/CLAUDE-starter.md is missing (seeded by /nexus-init)")
+    elif not m:
+        result.error("templates/CLAUDE-lite.md has no '## Reference block' fenced block")
+    elif starter.strip() != m.group(1).strip():
+        result.error(
+            "templates/CLAUDE-starter.md differs from the reference block in "
+            "templates/CLAUDE-lite.md. Change both together."
+        )
+    else:
+        result.ok()
+    init = read_text("commands/nexus-init.md") or ""
+    if "${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE-starter.md" not in init:
+        result.error(
+            "commands/nexus-init.md does not seed CLAUDE.md from "
+            "${CLAUDE_PLUGIN_ROOT}/templates/CLAUDE-starter.md"
+        )
+    else:
+        result.ok()
+
+
 def check_para_folders_advisory(result):
     """(5) Advisory: scaffolders mention the declared PARA folders.
 
@@ -353,6 +407,8 @@ def main():
     check_commands(result)
     check_drift_vocabulary(result)
     check_session_state_dir(result)
+    check_versions(result)
+    check_starter_block(result)
     check_para_folders_advisory(result)
 
     for w in result.warnings:

@@ -1,6 +1,6 @@
 # Using Nexus in Cowork
 
-Cowork is the desktop app. You can run Nexus there instead of, or alongside, the terminal. This is the single source for the desktop story: how to install with no terminal, what the commands look like once installed, and how to refresh a stale plugin.
+Cowork is the desktop app. You can run Nexus there instead of, or alongside, the terminal. This is the single source for the desktop story: what is known about installing there, what the commands look like once installed, and how to refresh a stale plugin. The desktop route has not been verified end to end; the sections below say which parts are known.
 
 > Why this matters: running the discipline layer on top of Cowork is the point. Nexus is a harness that sits on Anthropic's own infrastructure rather than beside it. The terminal is the primary home today, but the desktop app is where an operator with no command line can still get the same rituals.
 
@@ -19,21 +19,20 @@ One thing that does not work in the desktop app:
 
 ---
 
-## Greenfield, no-terminal install
+## Installing for the desktop app
 
-This is the path for an operator who has no terminal and no Git set up yet. The aim is to install and manage the plugin entirely through the desktop **Customize panel**.
+**Not verified yet.** Nobody has walked a desktop install of this plugin end to end on a clean machine, so there are no click-by-click steps here. What is known:
 
-> **[unverified — confirm in the clean dry-run]** The exact Customize click-path below has not yet been walked end-to-end on a clean machine. Treat the steps as the intended route, not a guarantee, until the greenfield rehearsal confirms them. Where a step is unconfirmed it is marked.
+- The desktop plugin directory searches the "Anthropic & Partners" catalogue and the marketplaces you have already added under "Personal". A search there for `crowcreation/nexus` found nothing, so this marketplace cannot be added from the desktop app alone today.
+- The route to try is therefore one terminal step first, in the Claude Code CLI:
+  ```
+  /plugin marketplace add https://github.com/crowcreation/nexus
+  /plugin install nexus@nexus
+  ```
+  then open the desktop app, point Cowork at your Nexus folder (the one with the root `failure-log.md` and the `KB/` folders), type `/` and look for `nexus:done`.
+- If you have no terminal at all, there is no confirmed route yet. [Getting Started](../GETTING-STARTED.md) is the terminal route.
 
-1. **Open the Customize panel** in the desktop app and find the plugin / marketplace section. **[unverified — confirm the exact menu label and location in the clean dry-run]**
-2. **Add the Nexus marketplace.** This is the part that may not be possible from the GUI today. Field evidence from this week: the desktop Plugin Directory only searches the "Anthropic & Partners" catalogue plus marketplaces you have already added under "Personal", and a search for `crowcreation/nexus` returned **no match**. So a pure-GUI add of this third-party marketplace is **unconfirmed**. It may require a one-time terminal step first:
-   ```
-   /plugin marketplace add https://github.com/crowcreation/nexus
-   ```
-   run once in the CLI, after which the marketplace appears in the desktop Customize panel for install and updates. If you genuinely have no terminal, this is the current gap, and the clean dry-run is what will tell us whether a pure-desktop add is possible at all. We would rather say this plainly than promise a no-terminal add that does not yet exist.
-3. **Install the plugin** from the Customize panel once the marketplace is visible. **[unverified — confirm the install button and confirmation in the clean dry-run]**
-4. **Point Cowork at your Nexus folder.** Open the folder that holds your KB-root structure (the one with the root `failure-log.md` and the `KB/` folders).
-5. **Check the commands appear.** Type `/` and look for `nexus:done` in the list. Running `nexus:done` should write to the same root `failure-log.md` and `KB/Daily/` that the terminal would.
+If you try the desktop route, please [say how it went](https://github.com/crowcreation/nexus/discussions), whether it worked or not.
 
 ### Refreshing a stale plugin
 
@@ -57,7 +56,7 @@ The terminal stays primary; the desktop app is a window onto the same files, not
 
 | Question | Answer |
 |---|---|
-| How do I install in the desktop app? | Through the Customize panel, not `/plugin`. A one-time CLI `/plugin marketplace add https://github.com/crowcreation/nexus` may be needed first (unconfirmed). |
+| How do I install in the desktop app? | Not verified yet. Install once from the CLI (`/plugin marketplace add https://github.com/crowcreation/nexus`, then `/plugin install nexus@nexus`), then open your Nexus folder in the desktop app. |
 | Why don't my `/done` files show up? | Cowork loads plugin commands, not loose `.claude/commands/` files. Install the plugin. |
 | What are the commands called? | Namespaced: `nexus:done`, `nexus:status`, `nexus:idea`, `nexus:failure`. |
 | Does `/plugin` work in Cowork? | No. `/plugin` is CLI-only. Use the Customize panel in the desktop app. |

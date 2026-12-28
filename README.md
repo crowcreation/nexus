@@ -4,7 +4,7 @@
 
 # Nexus
 
-> **Just setting up?** [Getting Started](./GETTING-STARTED.md) takes you from an empty terminal to a running Nexus in about ten minutes, on macOS, Windows, or Linux.
+> **Just setting up?** [Getting Started](./GETTING-STARTED.md) takes you from an empty terminal to a running Nexus in about ten minutes. The page says what has been tested on each platform.
 
 Operational coherence for persistent AI systems. When AI becomes a long-running operator inside your repo, a specific class of failures emerges: not capability failures, but coherence failures. Stale state, fragmented context, instructions that decay, lessons that don't stick. Nexus is an experimental, evolving field manual for catching this before it compounds.
 
@@ -14,7 +14,7 @@ Operational coherence for persistent AI systems. When AI becomes a long-running 
 
 ## Start here: the discipline
 
-Two ways in, in order of commitment:
+Three ways in, in order of commitment:
 
 **1. The course.** [`learn/`](./learn/) is a short set of modules: why this exists, the substrate, the knowledge base and `universe.md`, the disciplines, and the arc. Read [Your First Hour](./learn/00-your-first-hour.md) first. It describes the five small things you set up on day one and the one command you actually run.
 
@@ -37,7 +37,9 @@ The full treatment is in [The Disciplines](./learn/04-the-disciplines.md).
 
 ## Going further: the plugin
 
-The plugin is the enforcement and graduation layer. Adopt it once the discipline is a habit. Three primitives, everything local, nothing phones home.
+> **Experimental.** The current version installs and loads on Linux, and its hooks pass automated tests on Linux, macOS and Windows. It has not yet been run in a live session on Windows or macOS. If you do that, [say how it went](https://github.com/crowcreation/nexus/discussions).
+
+The plugin is the automation layer: six commands and three hooks. The discipline above does not depend on it. On a brand-new Nexus it is the quickest way to get the commands, which is why [Getting Started](./GETTING-STARTED.md) uses it. In an existing project, start with CLAUDE-lite and add the plugin when you want the hooks. Everything is local, nothing phones home.
 
 **1.** Add the marketplace (one-time):
 ```
@@ -56,21 +58,22 @@ The plugin is the enforcement and graduation layer. Adopt it once the discipline
 This ensures a `CLAUDE.md` of operating rules, the root `failure-log.md`, the `KB/` PARA skeleton, and day-one hygiene files (`.gitignore`, `.env.example`). It is idempotent — it only creates what's missing and never overwrites. It is the one-command alternative to pasting the full setup prompt.
 
 **What you get:**
+- **The session ritual** (`/done`, `/status`, `/idea`) - the commands the course describes, with no files to copy.
 - **Session pre-flight** - verifies your branch, checks what changed, flags stale assumptions. Runs automatically.
 - **Failure log** (`/failure`) - appends to the same root `failure-log.md` that `/done` writes, so the three-occurrence rule sees every entry. Format-tolerant: matches the log shape you already use, categories optional.
-- **Branch verification** - warns before committing on the wrong branch.
+- **Branch check** (opt-in) - once you record the branch you expect, a commit made on any other branch is flagged to you and to Claude straight after it lands, so it can be moved before it is pushed. It does not block the commit. Off until you turn it on in `/nexus-init`.
 - **Foundations bootstrap** (`/nexus-init`) - one idempotent command to scaffold your operating rules (`CLAUDE.md`) and the KB-root structure.
 - **Field reports** (`/field-report`) - formats log entries for [Discussions](https://github.com/crowcreation/nexus/discussions) with redaction prompts. Nothing sent automatically.
 
 Privacy: no telemetry, no network calls, no data leaves your machine. [Full source](./.claude-plugin/).
 
-**Requirements**: [Claude Code](https://claude.ai/code), Python 3.8+, Git.
+**Requirements**: [Claude Code](https://claude.ai/code), Python 3.8+, Git. On Windows that means [Git for Windows](https://git-scm.com/downloads/win), because the hooks run in the Git Bash it includes. Without Python the commands still work; the hooks stay off and say so at session start.
 
 **Keeping it current**: the plugin gets updates; an installed copy can fall behind. [Keeping Nexus updated](./docs/updating.md) covers the CLI and desktop routes. (The paste layer above never has this problem — you own your copy.)
 
 ### Using Nexus in Cowork
 
-Cowork (the desktop app) loads plugin commands, not the command files sitting in your project folder, and the commands appear namespaced (`nexus:done`, `nexus:status`). The full desktop story — installing with no terminal, the namespaced commands, and refreshing a stale plugin — lives in one place: [Using Nexus in Cowork](./docs/cowork-setup.md).
+Cowork (the desktop app) loads plugin commands, not the command files sitting in your project folder, and the commands appear namespaced (`nexus:done`, `nexus:status`). What is known about the desktop app, and what has not been verified yet, lives in one place: [Using Nexus in Cowork](./docs/cowork-setup.md).
 
 ---
 

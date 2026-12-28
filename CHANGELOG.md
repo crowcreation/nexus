@@ -8,6 +8,58 @@ The version here matches `.claude-plugin/plugin.json` and
 `.claude-plugin/marketplace.json`. Every command, hook, or structure change bumps
 the version and adds an entry below.
 
+## [0.11.0] - 2026-12-28
+
+Makes what the plugin promises true. An outside read of the repo found that the
+branch warning never reached anyone, that the hooks could not start on Windows,
+and that `/nexus-init` seeded a `CLAUDE.md` that opened with paste instructions.
+The plugin section is marked experimental until a live session has been run on
+Windows and macOS.
+
+### Fixed
+
+- **Branch check**: the warning was printed to stderr with exit 0, which Claude
+  never reads. `hooks/branch_verify.py` now prints JSON on stdout, so the
+  warning reaches Claude (`additionalContext`) and the operator
+  (`systemMessage`). It still never blocks a commit. It also fires when the
+  commit goes through the PowerShell tool.
+- **Hook timeouts** were written as 10000 and 5000, which Claude Code reads as
+  seconds. They are now 10.
+- **Hook launcher**: `hooks/hooks.json` called `python3`, which Windows does
+  not have under that name. Hooks now start through `hooks/run-hook.sh`, which
+  finds `python3`, `python` or `py -3` and runs under Git Bash on Windows. With
+  no Python the hooks stay off and the session is told once at start.
+  `.gitattributes` keeps the launcher's line endings as LF.
+- **`/nexus-init`** seeds `CLAUDE.md` from the new
+  `templates/CLAUDE-starter.md` (the rules block only) at a real path under
+  `${CLAUDE_PLUGIN_ROOT}`, and no longer from `templates/CLAUDE-lite.md`, whose
+  first screen is instructions for a person.
+
+### Changed
+
+- README and Getting Started: the branch check is described as what it is
+  (opt-in, flags a commit after it lands, never blocks); Python and the GitHub
+  CLI are listed as prerequisites; the claim that everything works the same on
+  every platform is replaced by what has been tested; "three ways in" and the
+  list of what the plugin gives now count correctly; the plugin is optional
+  automation on top of the discipline in every place that describes it.
+- `setup-prompt.md` gives the steps for putting the command files in by hand,
+  and says to skip them when the plugin is installed.
+- `docs/cowork-setup.md`: the unverified click-by-click desktop steps are
+  replaced by what is known and what is not. The manifests no longer say the
+  plugin works in the desktop app.
+- `ROADMAP.md` lists `CLAUDE.md` among what `/nexus-init` creates. Two dead
+  links to the README's plugin section are repaired.
+
+### Added
+
+- `scripts/test_hooks.py` runs each hook through the launcher in a throwaway
+  git repository and checks its output. A new CI workflow runs it on Linux,
+  macOS and Windows, then installs the plugin for real with the Claude Code
+  CLI and runs the same test against the installed copy.
+- The coherence check now also asserts one version across both manifests and
+  the changelog, and that the starter `CLAUDE.md` matches the reference block.
+
 ## [0.10.1] - 2026-09-29
 
 The paste layer now says what `/done` does: session close asks nothing.
