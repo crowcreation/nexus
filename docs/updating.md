@@ -53,7 +53,7 @@ appear before relying on them.
 If update friction ever gets in your way, remember the discipline does not depend
 on the plugin. The five patterns live in [CLAUDE-lite](../templates/CLAUDE-lite.md),
 which you paste and own — it never goes stale on you because nothing of ours sits
-in your repo. The plugin is the enforcement and graduation layer on top. Keep the
+in your repo. The plugin is optional automation on top. Keep the
 discipline in the paste layer; treat the plugin update as the cost of the
 automation it buys you. See [STRUCTURE.md](../STRUCTURE.md#two-layers-two-sync-stories)
 for the full trade-off.
