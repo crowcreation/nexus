@@ -1,8 +1,8 @@
 name: coherence
 
 # Asserts the plugin agrees with its own single source of structural truth
-# (nexus.structure.json). nexus-public is a separate repo, so this CI is a clean
-# add. The check is zero-dependency stdlib Python — no install step needed.
+# (nexus.structure.json). The check is zero-dependency stdlib Python, so no
+# install step is needed.
 
 on:
   push:

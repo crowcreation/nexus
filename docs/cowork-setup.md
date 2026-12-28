@@ -41,11 +41,11 @@ Desktop plugins do not auto-update, and the install can go stale or grey out. If
 
 ---
 
-## Chris's own setup (the cockpit)
+## The maintainer's own setup (the cockpit)
 
 This is the maintainer's setup, useful as a worked example. Cowork runs as a desktop cockpit on top of a Nexus that is already CLI-primary:
 
-- Point Cowork at the `knowledge-base-index` folder (the live Nexus).
+- Point Cowork at the folder that holds the live Nexus (the repository root).
 - The same namespaced commands (`nexus:done`, `nexus:status`, `nexus:idea`, `nexus:failure`) are available in the desktop app.
 - This gives one place to demo the plugin live to a new operator, the desktop view over a working Nexus, which pairs with the kickoff cockpit walkthrough.
 
