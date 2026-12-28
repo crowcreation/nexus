@@ -130,9 +130,15 @@ def main():
                 state_dir / "expected-branch.txt"
             )
             if expected_branch_file.exists():
-                expected = expected_branch_file.read_text(
-                    encoding="utf-8"
-                ).strip()
+                # First line only, printable, capped: this text goes to
+                # the model.
+                first = expected_branch_file.read_text(
+                    encoding="utf-8", errors="replace"
+                ).splitlines()[:1]
+                expected = "".join(
+                    ch for ch in (first[0].strip() if first else "")
+                    if ch.isprintable()
+                )[:200]
                 if expected and expected != branch:
                     lines.append(
                         f"Expected branch '{expected}', currently on "

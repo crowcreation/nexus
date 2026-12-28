@@ -18,9 +18,19 @@ claude
 
 The simplest way to get the `/done`, `/status`, `/idea` commands is to **install the plugin**: `/plugin marketplace add https://github.com/crowcreation/nexus` then `/plugin install nexus@nexus`. No terminal? See [Using Nexus in Cowork](./docs/cowork-setup.md). Or copy the commands in manually, as below.
 
-**Before pasting:** copy this repo's `commands/` folder into your repo's
-`.claude/commands/` so `done.md`, `status.md` and `idea.md` already exist. The
-prompt is written to leave them alone, not recreate them. (`/done` is the one
+**Before pasting, if you did not install the plugin:** put the three command
+files in by hand. In a terminal, from inside `my-nexus`, fetch a copy of this
+repo next to your folder:
+
+```
+git clone --depth 1 https://github.com/crowcreation/nexus ../nexus-source
+```
+
+Then create a `.claude/commands/` folder in your repo and copy `done.md`,
+`status.md` and `idea.md` into it from `../nexus-source/commands/` (in a file
+manager, or ask Claude to do it). You can delete `../nexus-source` afterwards.
+If you installed the plugin, skip this: the commands are already there. Either
+way, the prompt is written to leave them alone, not recreate them. (`/done` is the one
 command you run on day one. `/status` and `/idea` are copied in too, but you
 graduate into them once the daily rhythm has earned them, not on day one.)
 
@@ -152,8 +162,9 @@ KB/_Admin/kb-style.md - how knowledge gets written here. Content, verbatim:
       session close without asking. Never bulk-import or pre-fill; stale knowledge is
       worse than absent knowledge.
 
-Commands: three already exist in .claude/commands/ (done.md, status.md,
-  idea.md). Leave them as-is - do NOT recreate them.
+Commands: /done, /status and /idea already exist, either from the Nexus
+  plugin or as done.md, status.md and idea.md in .claude/commands/. Leave them
+  as-is - do NOT recreate them.
 
 CONVENTIONS - keep these EXACT (they let one Nexus connect to another
   later): lowercase-kebab-case filenames; 4-field frontmatter on every
@@ -186,7 +197,7 @@ closing ritual is real from the first session.
 - **Day one:** run `/done` at the end of every session. That one habit keeps
   the rest alive.
 - **Graduation:** once the daily rhythm is automatic, add `/status` at the
-  start of a session and `/idea` in the middle. They are already copied in;
+  start of a session and `/idea` in the middle. They are already installed;
   use them when the rhythm has earned them.
 - **Sharing what breaks:** the failure log is also the channel. Use
   [`/field-report`](./commands/field-report.md) to redact and share an entry
@@ -195,7 +206,7 @@ closing ritual is real from the first session.
   the KB and `universe.md`, the disciplines, and the arc.
 - **Using Cowork instead of the terminal?** Cowork only sees plugin commands,
   not the ones in `.claude/commands/`, and shows them namespaced (`nexus:done`).
-  The desktop install path (including the no-terminal route) is documented in
+  What is known about the desktop app, and what is not yet verified, is in
   [`docs/cowork-setup.md`](./docs/cowork-setup.md).
 - **Public repo:** <https://github.com/crowcreation/nexus>
 

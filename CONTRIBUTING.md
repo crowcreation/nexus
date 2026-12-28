@@ -51,6 +51,14 @@ install it:
   `.claude-plugin/marketplace.json`, and add an entry to
   [`CHANGELOG.md`](./CHANGELOG.md). This is how an installed plugin can tell it is
   behind its source.
+- **Hooks are tested the way Claude Code runs them.** After any change under
+  `hooks/`, run `python scripts/test_hooks.py`. It starts each hook through the
+  launcher in a throwaway git repository and checks what comes back on stdout.
+  CI runs it on Linux, macOS and Windows, and also installs the plugin for real.
+- **The gist is a copy of `templates/CLAUDE-lite.md`.** The landing page and the
+  README link to it. When that file changes on `main`, update the gist to match.
+  When its reference block changes, change `templates/CLAUDE-starter.md` too; the
+  coherence check fails if the two differ.
 
 ---
 

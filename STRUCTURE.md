@@ -26,7 +26,8 @@ So the JSON is canonical for a different reason: a check makes deviation fail.
 `nexus.structure.json` and asserts that every consumer agrees with it — the same
 failure-log path everywhere, the command set matching, no stale state paths under
 an old `.nexus` directory left behind, the drift vocabulary consistent wherever
-it appears. The check
+it appears, the same version in both manifests and the changelog, and the starter
+`CLAUDE.md` matching the block it is taken from. The check
 runs as a pre-commit hook and a GitHub Action. If a command drifts from the
 declared structure, the commit fails with a precise diff.
 
@@ -63,5 +64,7 @@ Nexus ships its discipline on two layers, and they trade off differently:
 The conclusion we build around, on purpose: the **discipline** lives in the paste
 layer, where it can never go stale on the user, and the **enforcement
 automation** lives in the plugin, where the update cost buys you hooks and checks
-that a paste cannot provide. Discipline first; the plugin is the graduation step,
-not the entry point.
+that a paste cannot provide. Discipline first: the plugin is optional automation
+on top, never a prerequisite. A brand-new Nexus can install it on day one to get
+the commands; an existing project can run on the paste layer alone and add the
+plugin later.

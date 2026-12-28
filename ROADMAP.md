@@ -8,8 +8,8 @@ Nexus is an experimental, evolving field manual, not a finished product. This pa
 - **`/done`** - the day-one session-close command: daily note, failure-log entry with three-occurrence check, project state nudge, optional knowledge capture.
 - **`/failure`** - plugin command for failure-log entries. Format-tolerant: matches the shape your log already uses, with drift categories as an optional vocabulary rather than an imposed one.
 - **`/field-report`** - formats and redacts a log entry for sharing with other operators. Nothing sent automatically.
-- **`/nexus-init`** - one idempotent command to bootstrap the KB-root foundations (root `failure-log.md`, the `KB/` PARA skeleton, day-one hygiene files). The one-command alternative to the setup prompt.
-- **The three hooks** - session pre-flight, branch verification before commit, and session save.
+- **`/nexus-init`** - one idempotent command to bootstrap the KB-root foundations (a `CLAUDE.md` of operating rules, root `failure-log.md`, the `KB/` PARA skeleton, day-one hygiene files). The one-command alternative to the setup prompt.
+- **The three hooks** - session pre-flight, an opt-in branch check on commit, and session save. Tested automatically on Linux, macOS and Windows; the current version is not yet confirmed in a live session on any of them.
 - **CLAUDE-lite** - five rules and a failure log to paste into any project, no dependencies.
 - **The `learn/` course** - seven modules covering the why, the substrate, the KB and `universe.md`, the disciplines, working together, and the arc.
 - **The setup prompt** - interviews a new operator and scaffolds a lean Nexus around their real work.

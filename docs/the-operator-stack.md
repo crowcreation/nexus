@@ -88,7 +88,7 @@ that run at session start. Compliance gates that block publishing
 until content passes validation. Structured commands that make the
 right behaviour the easy behaviour.
 
-The [Nexus plugin](../README.md#install-the-plugin) lives here. It
+The [Nexus plugin](../README.md#going-further-the-plugin) lives here. It
 automates what Layer 2 describes. Session pre-flight becomes a hook
 instead of a habit. Branch verification becomes a check instead of
 a reminder. Failure logging gets a structured command instead of

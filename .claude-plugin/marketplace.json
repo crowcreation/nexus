@@ -8,9 +8,10 @@
   "plugins": [
     {
       "name": "nexus",
-      "description": "The session ritual (/done, /status, /idea), failure logging, session pre-flight, branch verification, and a KB-root foundations bootstrap (/nexus-init). Works in Claude Code and Cowork. Companion to The Coherence Problem field guide.",
-      "version": "0.10.1",
+      "description": "The session ritual (/done, /status, /idea), failure logging, session pre-flight, an opt-in branch check, and a KB-root foundations bootstrap (/nexus-init). Built for Claude Code; desktop (Cowork) use is not yet verified. Companion to The Coherence Problem field guide.",
+      "version": "0.11.0",
       "source": "./",
+      "category": "productivity",
       "author": {
         "name": "CrowCreation",
         "email": "cmc@crowcreation.com"

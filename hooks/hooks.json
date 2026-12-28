@@ -5,20 +5,23 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/session_preflight.py",
-            "timeout": 10000
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" session_preflight.py",
+            "shell": "bash",
+            "timeout": 10
           }
         ]
       }
     ],
     "PreToolUse": [
       {
-        "matcher": "Bash",
+        "matcher": "Bash|PowerShell",
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/branch_verify.py",
-            "timeout": 5000
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" branch_verify.py",
+            "shell": "bash",
+            "timeout": 10,
+            "onFailure": "continue"
           }
         ]
       }
@@ -28,8 +31,9 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 ${CLAUDE_PLUGIN_ROOT}/hooks/session_save.py",
-            "timeout": 5000
+            "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\" session_save.py",
+            "shell": "bash",
+            "timeout": 10
           }
         ]
       }

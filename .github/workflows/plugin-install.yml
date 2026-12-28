@@ -1,0 +1,53 @@
+name: plugin-install
+
+# Tests the plugin the way an operator meets it. On Linux, macOS and Windows:
+#   1. run each hook through its launcher and check what it prints;
+#   2. install the plugin for real with the Claude Code CLI, into a throwaway
+#      config directory, and run the same hook test against the installed copy.
+# No login is needed and no model is called. What this cannot show is a live
+# session reading the hook output; that still needs a person.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Hooks, from the source tree
+        run: python scripts/test_hooks.py
+      - name: Install the Claude Code CLI
+        run: |
+          echo "CLAUDE_CONFIG_DIR=$RUNNER_TEMP/claude-config" >> "$GITHUB_ENV"
+          # Pinned so a new CLI release cannot turn this check red on its own.
+          # Raise it by hand from time to time.
+          npm install -g @anthropic-ai/claude-code@2.1.358
+          claude --version
+      - name: Validate the plugin
+        run: claude plugin validate .
+      - name: Install the plugin from this checkout
+        run: |
+          claude plugin marketplace add ./
+          claude plugin install nexus@nexus
+          claude plugin list --json > "$RUNNER_TEMP/plugins.json"
+      - name: Hooks, from the installed copy
+        run: python scripts/test_hooks.py --from-plugin-list "$RUNNER_TEMP/plugins.json"
